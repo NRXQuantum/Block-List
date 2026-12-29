@@ -179,3 +179,4 @@
 ||yt.be^
 ||ytimg.com^
 ||beacons.gvt2.com^
+
