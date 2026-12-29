@@ -1,0 +1,40 @@
+name: Sync blocklists
+
+on:
+  schedule:
+    - cron: "17 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-blocklists
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Download and validate feeds
+        run: python scripts/sync_lists.py
+
+      - name: Commit changed lists
+        run: |
+          if [[ -n "$(git status --porcelain -- lists/)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add lists/
+            git commit -m "chore: sync upstream blocklists"
+            git push
+          else
+            echo "All lists are already current."
+          fi
