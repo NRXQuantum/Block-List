@@ -46,6 +46,8 @@ Before the first workflow run, enable **Settings → Actions → General → Wor
 
 Optional, higher-risk feeds are disabled by default. `gambling.txt` and `tif.medium.txt` are large, so consider your device's memory and capacity. Do not use the Pro or Pro++ alternatives together with `ultimate.txt`.
 
-## Upstream and license
+## Credits and license
 
-List data comes from [HaGeZi/dns-blocklists](https://github.com/hagezi/dns-blocklists), which is licensed under GPL-3.0. Downloaded upstream content remains subject to its source license. Report incorrect blocks or feed issues to the relevant upstream project.
+The blocklist data is created and maintained by [HaGeZi](https://github.com/hagezi), and mirrored from [HaGeZi DNS Blocklists](https://github.com/hagezi/dns-blocklists). The optional newly registered domain feed is from [HaGeZi NRD](https://github.com/hagezi/nrd). The mirrored HaGeZi lists are published under GPL-3.0; a copy is included at [`licenses/GPL-3.0.txt`](licenses/GPL-3.0.txt). The original feed headers retain their attribution and license links.
+
+See [`ATTRIBUTION.md`](ATTRIBUTION.md) for source-by-source credit and license scope. HaGeZi notes that some upstream inputs may carry separate terms; the GPL license for the published lists does not grant rights in those inputs. Report feed issues or incorrect blocks to the relevant upstream project.
