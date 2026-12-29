@@ -1,151 +1,93 @@
 # ==============================================================================
-# আমার ব্লকলিস্ট — সোর্স তালিকা (অগ্রাধিকার ক্রম অনুযায়ী)
-# ফরম্যাট : Adblock (Pi-hole, AdGuard Home-এ চলে)
-# সোর্স   : HaGeZi DNS Blocklists (লিংক যাচাই: ২০ নভেম্বর ২০২৬)
+# NRXQuantum Block List — source catalog
+# Active feeds are ordered by priority. All active feeds use Adblock format.
+# Sources: HaGeZi DNS Blocklists (https://github.com/hagezi/dns-blocklists)
+# Upstream files are mirrored to the lists/ directory by GitHub Actions.
 #
-# অগ্রাধিকার ক্রম:
-#   ১. Ads + Trackers        (সর্বোচ্চ কড়া)
-#   ২. Adult / NSFW          (কড়া)
-#   ৩. Gambling / Betting    (কড়া)
-#   ৪. SafeSearch            (কড়া)
-#   ৫. বাকিগুলো মূল ক্রমে: Telemetry, Malware/Phishing/Scam, DoH/VPN/Bypass (হালকা রাখা হয়েছে)
+# Priority order:
+#   1. Ads and trackers (most aggressive)
+#   2. Adult content
+#   3. Gambling
+#   4. SafeSearch
+#   5. Telemetry, threat intelligence, scams, and DNS bypass
 #
-# কীভাবে ব্যবহার করবেন:
-#   '#' ছাড়া লাইনগুলো (শুধু URL) একটা একটা করে আপনার টুলে blocklist হিসেবে যোগ করুন।
-#   '#' দিয়ে বন্ধ করা লাইনগুলো ঐচ্ছিক — চাইলে শুরুর '#' মুছে চালু করুন।
-#   লিস্টের ক্রমে ব্লক করার ক্ষমতায় কোনো পার্থক্য হয় না; গুরুত্ব বোঝানো হয়েছে
-#   কড়াকড়ির স্তর দিয়ে। এই ক্রম শুধু আপনার বোঝার সুবিধার জন্য।
-#
-# দ্রুত আপডেট:
-#   নিচের জ্যান্ত লিংকগুলো (jsDelivr) দিনে একবার আপডেট হয় (১১:০০ UTC)।
-#   ১ ও ২ নম্বর স্তরের লিস্ট আরও দ্রুত চাইলে HaGeZi-র "build mirror" ব্যবহার করুন,
-#   সেটা প্রতি ৪–৮ ঘণ্টায় নতুন সংস্করণ দেয়।
-#   mirror-এর লিংক বানানোর জায়গা: hagezi-mirror.dnsbunker.org/dlg.html
-#   (সেখানে ফরম্যাট Adblock বেছে এই ফাইলের একই লিস্টগুলো টিক দিন)।
-#   বিস্তারিত: setup-guide-bn.md, ধাপ ২
-# ==============================================================================
+# Add the raw.githubusercontent.com URL for each desired list to your blocker.
+# The order does not affect blocking; it only groups feeds by purpose.
+# Update automation: daily at 11:17 UTC, or run the workflow manually.
+# ============================================================================
 
-
-# ==============================================================================
-# স্তর ১ — Ads + Trackers (সর্বোচ্চ অগ্রাধিকার, সবচেয়ে কড়া)
-# ==============================================================================
-
-# Multi ULTIMATE: বিজ্ঞাপন, ট্র্যাকার, মেট্রিক্স, টেলিমেট্রি, ফিশিং, ম্যালওয়্যার, স্ক্যাম, ক্রিপ্টোজ্যাকিং।
-# HaGeZi-র সবচেয়ে আক্রমণাত্মক স্তর (এটাই Pro ও Pro++ এর সব কিছু ধরে)। একটাই চালান, Pro বা Pro++ আলাদা যোগ করবেন না।
-# সতর্কতা: কিছু অ্যাপ/সাইটের ফিচার ভাঙতে পারে (Facebook/Messenger, Windows Spotlight, Xbox ইত্যাদি)।
-# কী ভাঙে ও কীভাবে ছাড় দিতে হয়: setup-guide-bn.md, ধাপ ৪
+# Priority 1 — Ads and trackers
+# Multi ULTIMATE: ads, trackers, metrics, telemetry, phishing, malware, scams,
+# and cryptojacking. This is the most aggressive tier and includes Pro/Pro++.
+# Do not enable Pro or Pro++ alongside this feed. Some apps and sites may break.
 https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/ultimate.txt
 
-# Pop-Up বিজ্ঞাপন (Ultimate-এর ওপর অতিরিক্ত)
+# Pop-up ads (additional coverage)
 https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/popupads.txt
 
-# Ultimate বেশি ভাঙলে এটা বন্ধ করে নিচেরটা চালু করুন (একই সময়ে দুটো নয়):
+# Alternative to Ultimate (do not enable both):
 # https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.plus.txt
 
-
-# ==============================================================================
-# স্তর ২ — Adult / NSFW
-# ==============================================================================
+# Priority 2 — Adult content
 https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/nsfw.txt
 
-
-# ==============================================================================
-# স্তর ৩ — Gambling / Betting
-# ==============================================================================
-
-# full: ~৬.৩ লাখ ডোমেইন
+# Priority 3 — Gambling and betting
+# Full list (approximately 630,000 domains)
 https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/gambling.txt
 
-# RAM কম হলে full-এর বদলে (দুটো একসাথে নয়):
+# Alternative to the full list (do not enable both):
 # https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/gambling.medium.txt
 
-
-# ==============================================================================
-# স্তর ৪ — SafeSearch
-# ==============================================================================
-
-# যেসব সার্চ ইঞ্জিন SafeSearch সাপোর্ট করে না, সেগুলো ব্লক।
-# Google/Bing/YouTube-এ SafeSearch জোর করার নিয়ম আলাদা: setup-guide-bn.md, ধাপ ৬
+# Priority 4 — SafeSearch
+# Blocks search engines that do not support SafeSearch. Enforcing SafeSearch on
+# Google, Bing, and YouTube requires separate rules in those services.
 https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/nosafesearch.txt
 
-
-# ==============================================================================
-# স্তর ৫ — বাকিগুলো (ছোট/হালকা হলেও চলে)
-# ==============================================================================
-
-# --- Telemetry (ডিভাইস ও অপারেটিং সিস্টেমের নিজস্ব ট্র্যাকার) ---
-# Ultimate অনেক native tracker আগে থেকেই ধরে, তাই কিছু এন্ট্রি দুবার থাকবে। এতে ক্ষতি নেই।
-# যে ব্র্যান্ডের ডিভাইস আপনার নেই, সেই লাইন বন্ধ করে দিতে পারেন।
-# Microsoft (Windows, Office, MSN)
+# Priority 5 — Telemetry
+# Device and operating system telemetry. Some entries may overlap with Ultimate.
+# Disable feeds for device brands you do not use.
 https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.winoffice.txt
-# Apple (iOS, macOS, tvOS)
 https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.apple.txt
-# Samsung
 https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.samsung.txt
-# Amazon (ডিভাইস, শপিং, ভিডিও)
 https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.amazon.txt
-# Xiaomi
 https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.xiaomi.txt
-# OPPO / Realme
 https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.oppo-realme.txt
-# Vivo
 https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.vivo.txt
-# Huawei
 https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.huawei.txt
 
-# ঐচ্ছিক native লিস্ট:
-# TikTok (aggressive)
-# https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.tiktok.extended.txt
-# LG webOS (স্মার্ট টিভি)
-# https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.lgwebos.txt
-# Roku
-# https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.roku.txt
+# Optional telemetry feeds:
+# TikTok (extended): https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.tiktok.extended.txt
+# LG webOS: https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.lgwebos.txt
+# Roku: https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.roku.txt
 
-# --- Malware, Phishing, Scam ---
-# Threat Intelligence Feeds (medium): সবচেয়ে গুরুত্বপূর্ণ ফিডগুলো নিয়ে ছোট সংস্করণ (~৩.৬ লাখ)।
-# AdGuard Home-এ কমপক্ষে ১ GB RAM লাগে। স্তর ১–৪ এর জন্য মেমরি বাঁচাতে এটা বেছেছি।
+# Threat intelligence, phishing, malware, and scams
+# Medium TIF feed; smaller than the full feed.
 https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/tif.medium.txt
 
-# আরও বেশি কভারেজ চাইলে medium-এর বদলে full (~১৪.৭ লাখ; AdGuard Home-এ কমপক্ষে ২ GB RAM):
+# Alternative to medium (approximately 1.47 million entries; do not enable both):
 # https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/tif.txt
 
-# Fake: ভুয়া দোকান, ভুয়া স্ট্রিমিং সাইট, সাবস্ক্রিপশন ফাঁদ, প্রতারণামূলক সাইট
+# Fake shops, fake streaming sites, subscription traps, and scam sites
 https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/fake.txt
 
-# Dynamic DNS: ফিশিংয়ে অপব্যবহৃত DynDNS সার্ভিস
-# (আপনি নিজে No-IP/DuckDNS জাতীয় সার্ভিস ব্যবহার করলে এই লাইনটা বন্ধ রাখুন)
+# Dynamic DNS services abused for phishing. Disable if you rely on services such
+# as No-IP or DuckDNS.
 https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/dyndns.txt
 
-# --- DoH / VPN / Proxy / DNS Bypass ---
-# Complete edition: এনক্রিপ্টেড DNS সার্ভার (DoH/DoT), VPN, Tor, প্রক্সি (~১৬ হাজার ডোমেইন, ছোট ও হালকা)
-# গুরুত্বপূর্ণ: এটা একা যথেষ্ট নয় — রাউটারে port 53/853 নিয়ম লাগবে (setup-guide-bn.md, ধাপ ৭)
+# DoH, VPN, proxy, and DNS bypass domains. This alone does not prevent bypass;
+# router firewall rules for ports 53 and 853 may also be needed.
 https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/doh-vpn-proxy-bypass.txt
 
-
-# ==============================================================================
-# ঐচ্ছিক — আরও কড়া (বন্ধ রাখা আছে, কারণ বৈধ সাইট ভাঙার ঝুঁকি আছে)
-# ==============================================================================
-
-# Most Abused TLDs: .top, .shop ইত্যাদি কুখ্যাত ডোমেইন-এক্সটেনশন পুরোটাই ব্লক।
-# স্ক্যাম/ফিশিংয়ের বিরুদ্ধে খুব কার্যকর, কিন্তু কিছু বৈধ সাইটও আটকায়।
-# AdGuard Home-এর জন্য:
-# https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/spam-tlds.txt
-# Pi-hole-এর জন্য (এটার বদলে ওটা):
-# https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/spam-tlds-adblock.txt
-
-# Newly Registered Domains (গত ৭ দিন): নতুন তৈরি ডোমেইন ফিশিংয়ে খুব ব্যবহৃত হয়।
-# বিশাল লিস্ট (~২১ লাখ) এবং ভুল-ব্লক হতে পারে।
+# Optional higher-risk feeds (disabled by default)
+# Most abused TLDs — may also block legitimate sites:
+# AdGuard Home: https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/spam-tlds.txt
+# Pi-hole:      https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/spam-tlds-adblock.txt
+# Newly registered domains (last 7 days; very large and may cause false positives):
 # https://cdn.jsdelivr.net/gh/hagezi/nrd@latest/adblock/nrd7.txt
-
-# Badware Hoster: বারবার ম্যালওয়্যার হোস্ট করা হোস্টিং প্রোভাইডারের মূল ডোমেইন ব্লক
-# (ওই হোস্টে থাকা বৈধ সাইটও আটকে যাবে)
+# Badware hosters (may block legitimate sites hosted by the same provider):
 # https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/hoster.txt
-
-# URL Shortener: bit.ly জাতীয় সংক্ষিপ্ত লিংক সার্ভিস ব্লক (লিংকের গন্তব্য লুকানো ঠেকায়)
+# URL shorteners:
 # https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/urlshortener.txt
-
-# IP-ভিত্তিক সম্প্রসারণ (AdGuard Home): যে ডোমেইন ব্লক করা IP-তে রেজলভ হয় সেটাও আটকায়।
-# চালু করলে AdGuard Home-এ IPv6 রেজলভ বন্ধ রাখুন:
-#   Settings > DNS settings > DNS server configuration > Disable resolving of IPv6 addresses
+# IP-based expansion (AdGuard Home; disable IPv6 resolution when enabling):
 # https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/doh-ips.txt
 # https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/tif-ips.txt

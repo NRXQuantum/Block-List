@@ -1,51 +1,51 @@
 # NRXQuantum Block List
 
-বিভিন্ন DNS/ad-blocking ব্যবহারের জন্য বাছাই করা HaGeZi লিস্টের স্বয়ংক্রিয়ভাবে আপডেট হওয়া মিরর। তালিকাগুলো Adblock ফরম্যাটে; Pi-hole ও AdGuard Home-এ ব্যবহার করা যায়।
+An automatically updated mirror of selected HaGeZi DNS blocklists for ad and DNS blocking. The feeds use Adblock format and can be used with Pi-hole and AdGuard Home.
 
-## দ্রুত ব্যবহার
+## Quick start
 
-আপনার DNS blocker-এ প্রয়োজনীয় লিস্টের `raw.githubusercontent.com` লিংক যোগ করুন। সব ১৭টি চালু লিস্টের নাম, উদ্দেশ্য ও লিংক [তালিকায়](#লিস্ট) আছে। একসাথে সব ব্যবহার করতে চাইলে একে একে যোগ করুন; বড় লিস্ট একাধিকবার মিলতে পারে।
+Add the `raw.githubusercontent.com` URL for each list you want to use to your DNS blocker. The 17 enabled feeds are listed below. Add them individually; overlapping rules are expected.
 
-উদাহরণ: `https://raw.githubusercontent.com/NRXQuantum/Block-List/main/lists/ultimate.txt`
+Example: `https://raw.githubusercontent.com/NRXQuantum/Block-List/main/lists/ultimate.txt`
 
-## লিস্ট
+## Lists
 
-| বিভাগ | ফাইল | ব্যবহার |
+| Category | File | Notes |
 |---|---|---|
-| Ads + trackers | [`ultimate.txt`](lists/ultimate.txt) | সবচেয়ে কড়া মূল লিস্ট; অ্যাপ/সাইট ভাঙতে পারে |
-| Ads + trackers | [`popupads.txt`](lists/popupads.txt) | পপ-আপ বিজ্ঞাপন |
-| Adult / NSFW | [`nsfw.txt`](lists/nsfw.txt) | প্রাপ্তবয়স্ক কনটেন্ট |
-| Gambling | [`gambling.txt`](lists/gambling.txt) | পূর্ণ তালিকা; বড় |
-| SafeSearch | [`nosafesearch.txt`](lists/nosafesearch.txt) | SafeSearch সমর্থন করে না এমন সার্চ সাইট |
-| Telemetry | [`native.winoffice.txt`](lists/native.winoffice.txt) | Microsoft / Windows / Office |
+| Ads and trackers | [`ultimate.txt`](lists/ultimate.txt) | Most aggressive main list; may break apps and websites |
+| Ads and trackers | [`popupads.txt`](lists/popupads.txt) | Pop-up ads |
+| Adult content | [`nsfw.txt`](lists/nsfw.txt) | Adult content domains |
+| Gambling | [`gambling.txt`](lists/gambling.txt) | Full list; large |
+| SafeSearch | [`nosafesearch.txt`](lists/nosafesearch.txt) | Search sites that do not support SafeSearch |
+| Telemetry | [`native.winoffice.txt`](lists/native.winoffice.txt) | Microsoft, Windows, and Office |
 | Telemetry | [`native.apple.txt`](lists/native.apple.txt) | Apple |
 | Telemetry | [`native.samsung.txt`](lists/native.samsung.txt) | Samsung |
 | Telemetry | [`native.amazon.txt`](lists/native.amazon.txt) | Amazon |
 | Telemetry | [`native.xiaomi.txt`](lists/native.xiaomi.txt) | Xiaomi |
-| Telemetry | [`native.oppo-realme.txt`](lists/native.oppo-realme.txt) | OPPO / Realme |
+| Telemetry | [`native.oppo-realme.txt`](lists/native.oppo-realme.txt) | OPPO and Realme |
 | Telemetry | [`native.vivo.txt`](lists/native.vivo.txt) | Vivo |
 | Telemetry | [`native.huawei.txt`](lists/native.huawei.txt) | Huawei |
-| Malware / phishing | [`tif.medium.txt`](lists/tif.medium.txt) | মাঝারি আকারের Threat Intelligence Feeds |
-| Scam | [`fake.txt`](lists/fake.txt) | ভুয়া দোকান, স্ট্রিমিং ও সাবস্ক্রিপশন প্রতারণা |
-| Dynamic DNS | [`dyndns.txt`](lists/dyndns.txt) | অপব্যবহৃত Dynamic DNS; নিজের DDNS ব্যবহার করলে বাদ দিন |
-| DoH / VPN / proxy | [`doh-vpn-proxy-bypass.txt`](lists/doh-vpn-proxy-bypass.txt) | DNS bypass-এর ডোমেইন; একা যথেষ্ট নয় |
+| Malware and phishing | [`tif.medium.txt`](lists/tif.medium.txt) | Medium-sized Threat Intelligence Feeds list |
+| Scam | [`fake.txt`](lists/fake.txt) | Fake shops, streaming sites, and subscription traps |
+| Dynamic DNS | [`dyndns.txt`](lists/dyndns.txt) | Abused Dynamic DNS; skip if you use a personal DDNS service |
+| DNS bypass | [`doh-vpn-proxy-bypass.txt`](lists/doh-vpn-proxy-bypass.txt) | DoH, VPN, and proxy domains; not sufficient on its own |
 
-বন্ধ রাখা ঐচ্ছিক সোর্স, অগ্রাধিকার এবং পূর্ণ upstream URL [`blocklist-sources.txt`](blocklist-sources.txt)-এ আছে। স্বয়ংক্রিয় কাজের জন্য একই তথ্য [`sources.json`](sources.json)-এ আছে।
+The complete source URLs, disabled alternatives, and original priority notes are in [`blocklist-sources.txt`](blocklist-sources.txt). The machine-readable catalog is [`sources.json`](sources.json).
 
-## স্বয়ংক্রিয় আপডেট
+## Automatic updates
 
-`.github/workflows/sync-lists.yml` প্রতিদিন 11:17 UTC-তে upstream থেকে সব সক্রিয় ফাইল নেয়; GitHub Actions-এর **Run workflow** দিয়েও হাতে চালানো যায়। নতুন upstream কপি বৈধ হলে কেবল বদলে যাওয়া ফাইলগুলো কমিট হয়। কোনো সোর্স নামানো বা যাচাই করা না গেলে workflow ব্যর্থ হয়, পুরোনো ফাইল অক্ষত থাকে।
+The workflow in `.github/workflows/sync-lists.yml` downloads and validates all enabled feeds every day at 11:17 UTC. You can also start it manually with **Actions → Sync blocklists → Run workflow**. Only changed files are committed. If a feed cannot be downloaded or validated, the workflow fails and does not commit a partial update.
 
-প্রথমবার workflow চালানোর আগে GitHub repository settings-এ **Actions → General → Workflow permissions → Read and write permissions** সক্রিয় করুন। `main`-এ push হলে Actions চলতে হবে। Workflow-টি তৃতীয় পক্ষের অ্যাকশন ছাড়া GitHub-hosted runner ও Python standard library ব্যবহার করে।
+Before the first workflow run, enable **Settings → Actions → General → Workflow permissions → Read and write permissions**. Actions must be enabled for pushes to `main`. The workflow uses GitHub-hosted runners and Python's standard library; it does not require third-party actions beyond GitHub's checkout and Python setup actions.
 
-## নিজের পছন্দমতো পরিবর্তন
+## Customize the feeds
 
-1. `sources.json`-এ সোর্স যোগ/বাদ দিন বা `enabled` বদলান। প্রতিটি সক্রিয় সোর্সের `file` আলাদা হতে হবে।
-2. মানুষের পড়ার জন্য `blocklist-sources.txt` এবং README-এর টেবিল মিলিয়ে আপডেট করুন।
-3. commit করে push দিন, তারপর **Sync blocklists → Run workflow** চালান।
+1. Add or remove entries in `sources.json`, or change their `enabled` value. Each enabled entry must use a unique output filename.
+2. Keep `blocklist-sources.txt` and the README table in sync for readers.
+3. Commit and push your changes, then run **Sync blocklists** from the Actions tab.
 
-ঐচ্ছিক ও উচ্চ-ঝুঁকির লিস্টগুলো ডিফল্টে বন্ধ। `gambling.txt` এবং `tif.medium.txt` বড়, তাই ডিভাইসের মেমরি/ক্ষমতা বিবেচনা করুন। `ultimate.txt`-এর সঙ্গে Pro/Pro++ একসাথে যোগ করবেন না।
+Optional, higher-risk feeds are disabled by default. `gambling.txt` and `tif.medium.txt` are large, so consider your device's memory and capacity. Do not use the Pro or Pro++ alternatives together with `ultimate.txt`.
 
-## উৎস ও লাইসেন্স
+## Upstream and license
 
-লিস্টের ডেটা [HaGeZi/dns-blocklists](https://github.com/hagezi/dns-blocklists) থেকে আসে; তাদের upstream লাইসেন্স GPL-3.0। এই রিপোতে সোর্স URL ও ব্যবস্থাপনা স্ক্রিপ্ট আছে এবং ডাউনলোড করা upstream কনটেন্ট তার নিজস্ব উৎস/লাইসেন্স অনুযায়ী থাকে। কোনো সমস্যা বা ভুল ব্লকের ক্ষেত্রে সংশ্লিষ্ট upstream-এ জানান।
+List data comes from [HaGeZi/dns-blocklists](https://github.com/hagezi/dns-blocklists), which is licensed under GPL-3.0. Downloaded upstream content remains subject to its source license. Report incorrect blocks or feed issues to the relevant upstream project.
