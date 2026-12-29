@@ -2,6 +2,7 @@
 """Download enabled upstream Adblock feeds into lists/."""
 
 import json
+import argparse
 import os
 import re
 import sys
@@ -65,13 +66,37 @@ def convert_hosts_to_adblock(data: bytes, source: dict) -> bytes:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--source-id",
+        help="sync one enabled source by ID, including a manually maintained feed",
+    )
+    parser.add_argument(
+        "--include-manual",
+        action="store_true",
+        help="include enabled sources marked auto_update=false",
+    )
+    args = parser.parse_args()
     config = json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))
     enabled = [item for item in config["sources"] if item.get("enabled")]
+    manual = [item for item in enabled if not item.get("auto_update", True)]
+    if args.source_id:
+        selected = [item for item in enabled if item["id"] == args.source_id]
+        if not selected:
+            print(f"No enabled source found with ID: {args.source_id}", file=sys.stderr)
+            return 2
+    elif args.include_manual:
+        selected = enabled
+    else:
+        selected = [item for item in enabled if item.get("auto_update", True)]
+        if manual:
+            ids = ", ".join(item["id"] for item in manual)
+            print(f"Leaving manually maintained feeds unchanged: {ids}")
     seen = set()
     errors = []
     changed = []
 
-    for source in enabled:
+    for source in selected:
         name, filename, url = source["id"], source["file"], source["url"]
         relative = Path(filename)
         if (relative.is_absolute() or ".." in relative.parts or "\\" in filename
@@ -106,7 +131,7 @@ def main() -> int:
         for error in errors:
             print(f"- {error}", file=sys.stderr)
         return 1
-    print(f"Synced {len(enabled)} enabled feeds; {len(changed)} changed.")
+    print(f"Synced {len(selected)} feeds; {len(changed)} changed.")
     return 0
 
 

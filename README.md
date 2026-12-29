@@ -43,7 +43,7 @@ The first full-service feed is [`lists/apps/youtube.txt`](lists/apps/youtube.txt
 
 ## Automatic updates
 
-The workflow in `.github/workflows/sync-lists.yml` downloads and validates all enabled feeds every day at 11:17 UTC. You can also start it manually with **Actions → Sync blocklists → Run workflow**. Only changed files are committed. If a feed cannot be downloaded or validated, the workflow fails and does not commit a partial update.
+The workflow in `.github/workflows/sync-lists.yml` downloads and validates enabled feeds marked for automatic updates every day at 11:17 UTC. Manually maintained per-app feeds are left untouched. You can start the workflow with **Actions → Sync blocklists → Run workflow**. Only changed files are committed. If a feed cannot be downloaded or validated, the workflow fails and does not commit a partial update.
 
 Before the first workflow run, enable **Settings → Actions → General → Workflow permissions → Read and write permissions**. Actions must be enabled for pushes to `main`. The workflow uses GitHub-hosted runners and Python's standard library; it does not require third-party actions beyond GitHub's checkout and Python setup actions.
 
@@ -52,6 +52,8 @@ Before the first workflow run, enable **Settings → Actions → General → Wor
 1. Add or remove entries in `sources.json`, or change their `enabled` value. Each enabled entry must use a unique output filename.
 2. Keep `blocklist-sources.txt` and the README table in sync for readers.
 3. Commit and push your changes, then run **Sync blocklists** from the Actions tab.
+
+Per-app feeds are manually maintained by default. To deliberately refresh one from its configured source, run `python scripts/sync_lists.py --source-id youtube-full`. The workflow does not run this command.
 
 Optional, higher-risk feeds are disabled by default. `gambling.txt` and `tif.medium.txt` are large, so consider your device's memory and capacity. Do not use the Pro or Pro++ alternatives together with `ultimate.txt`.
 
