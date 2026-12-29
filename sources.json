@@ -19,6 +19,7 @@
     {"id":"fake","name":"Fake / scam sites","category":"scam","enabled":true,"file":"fake.txt","url":"https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/fake.txt"},
     {"id":"dyndns","name":"Abused Dynamic DNS","category":"dynamic-dns","enabled":true,"file":"dyndns.txt","url":"https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/dyndns.txt"},
     {"id":"doh-vpn-proxy-bypass","name":"DoH / VPN / proxy bypass","category":"bypass","enabled":true,"file":"doh-vpn-proxy-bypass.txt","url":"https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/doh-vpn-proxy-bypass.txt"},
+    {"id":"youtube-full","name":"YouTube full-service blocklist","category":"app-block","enabled":true,"file":"apps/youtube.txt","input_format":"hosts","maintainer":"Roritharr","url":"https://raw.githubusercontent.com/Roritharr/youtube-blocklist/main/hosts"},
     {"id":"pro-plus","name":"Multi PRO++ (alternative to Ultimate)","category":"optional","enabled":false,"file":"pro.plus.txt","url":"https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.plus.txt"},
     {"id":"gambling-medium","name":"Gambling medium (alternative to full)","category":"optional","enabled":false,"file":"gambling.medium.txt","url":"https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/gambling.medium.txt"},
     {"id":"tif-full","name":"Threat Intelligence Feeds full (alternative to medium)","category":"optional","enabled":false,"file":"tif.txt","url":"https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/tif.txt"},

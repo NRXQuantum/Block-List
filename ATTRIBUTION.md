@@ -6,10 +6,11 @@ This repository mirrors blocklists maintained by **HaGeZi**. The upstream list f
 
 | Content | Upstream project | License information |
 |---|---|---|
-| All 17 enabled feeds in `lists/` | [HaGeZi DNS Blocklists](https://github.com/hagezi/dns-blocklists) | [GPL-3.0](https://github.com/hagezi/dns-blocklists/blob/main/LICENSE); a copy is provided in [`licenses/GPL-3.0.txt`](licenses/GPL-3.0.txt) |
+| 17 standard feeds in `lists/` | [HaGeZi DNS Blocklists](https://github.com/hagezi/dns-blocklists) | [GPL-3.0](https://github.com/hagezi/dns-blocklists/blob/main/LICENSE); a copy is provided in [`licenses/GPL-3.0.txt`](licenses/GPL-3.0.txt) |
 | Optional newly registered domain feed (`nrd7`, disabled by default) | [HaGeZi NRD](https://github.com/hagezi/nrd) | [GPL-3.0](https://github.com/hagezi/nrd/blob/main/LICENSE) |
+| YouTube full-service feed (`lists/apps/youtube.txt`) | [Roritharr/youtube-blocklist](https://github.com/Roritharr/youtube-blocklist), maintained by Roritharr | The upstream repository had no license file or explicit license statement when reviewed on 2026-12-29. Credit and source link are included; attribution alone does not grant redistribution permission. |
 
-The feeds are fetched from the URLs recorded in [`sources.json`](sources.json). The files in `lists/` are mirrors of those upstream feeds, not independently authored block data. The sync script preserves upstream content and its attribution headers; it only adds a final newline when needed.
+The feeds are fetched from the URLs recorded in [`sources.json`](sources.json). The HaGeZi files in `lists/` are mirrors of those upstream feeds, not independently authored block data. The YouTube feed is converted from the upstream hosts format to Adblock rules; its generated header names Roritharr and links to the original feed.
 
 ## License scope
 

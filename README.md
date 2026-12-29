@@ -4,7 +4,7 @@ An automatically updated mirror of selected HaGeZi DNS blocklists for ad and DNS
 
 ## Quick start
 
-Add the `raw.githubusercontent.com` URL for each list you want to use to your DNS blocker. The 17 enabled feeds are listed below. Add them individually; overlapping rules are expected.
+Add the `raw.githubusercontent.com` URL for each list you want to use to your DNS blocker. The 17 standard feeds are listed below; the YouTube full-service feed is listed separately under [Per-app lists](#per-app-lists). Add feeds individually; overlapping rules are expected.
 
 Example: `https://raw.githubusercontent.com/NRXQuantum/Block-List/main/lists/ultimate.txt`
 
@@ -39,7 +39,7 @@ Two opt-in folders are ready for app-specific feeds:
 - [`lists/apps/`](lists/apps/README.md) for domains needed by an app or service. DNS blocking can disrupt an app's network features, but it does not uninstall or disable the app on a device.
 - [`lists/app-trackers/`](lists/app-trackers/README.md) for an app's known advertising, analytics, and tracking domains. Some app features may still be affected.
 
-Each app will have its own feed in each applicable folder. These folders are empty of app-domain feeds until sources and apps are selected.
+The first full-service feed is [`lists/apps/youtube.txt`](lists/apps/youtube.txt). It is designed to block YouTube access, including its video/CDN domains. Each app has its own feed in the applicable folder; tracker-only feeds remain unpopulated until selected.
 
 ## Automatic updates
 
