@@ -32,6 +32,15 @@ Example: `https://raw.githubusercontent.com/NRXQuantum/Block-List/main/lists/ult
 
 The complete source URLs, disabled alternatives, and original priority notes are in [`blocklist-sources.txt`](blocklist-sources.txt). The machine-readable catalog is [`sources.json`](sources.json).
 
+## Per-app lists
+
+Two opt-in folders are ready for app-specific feeds:
+
+- [`lists/apps/`](lists/apps/README.md) for domains needed by an app or service. DNS blocking can disrupt an app's network features, but it does not uninstall or disable the app on a device.
+- [`lists/app-trackers/`](lists/app-trackers/README.md) for an app's known advertising, analytics, and tracking domains. Some app features may still be affected.
+
+Each app will have its own feed in each applicable folder. These folders are empty of app-domain feeds until sources and apps are selected.
+
 ## Automatic updates
 
 The workflow in `.github/workflows/sync-lists.yml` downloads and validates all enabled feeds every day at 11:17 UTC. You can also start it manually with **Actions → Sync blocklists → Run workflow**. Only changed files are committed. If a feed cannot be downloaded or validated, the workflow fails and does not commit a partial update.
