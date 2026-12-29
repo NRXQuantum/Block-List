@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download enabled upstream Adblock feeds into lists/."""
+"""Sync configured feeds into lists/, skipping manually maintained feeds by default."""
 
 import json
 import argparse
@@ -17,7 +17,7 @@ DOMAIN_RULE = re.compile(r"(?:\|\|[A-Za-z0-9*_.-]+\^?|(?:^|\s)(?:0\.0\.0\.0|127\
 HOSTS_LINE = re.compile(r"^\s*(?:0\.0\.0\.0|127\.0\.0\.1|::1)\s+(.+?)\s*$")
 
 
-def fetch(url: str) -> bytes:
+def fetch(url: str, input_format: str = "adblock") -> bytes:
     request = urllib.request.Request(
         url,
         headers={"User-Agent": "NRXQuantum-Block-List-Sync/1.0", "Accept": "text/plain,*/*"},
@@ -35,34 +35,49 @@ def fetch(url: str) -> bytes:
     if sample.startswith(("<!doctype html", "<html", "<?xml")):
         raise ValueError("upstream returned a web page instead of a list")
     rules = [line.strip() for line in text.splitlines() if line.strip() and not line.lstrip().startswith(("!", "#"))]
-    if not rules or not any(DOMAIN_RULE.search(line) for line in rules[:1000]):
+    valid_rule = any(DOMAIN_RULE.search(line) for line in rules[:1000])
+    if input_format == "domain-list":
+        valid_rule = valid_rule or any(
+            re.fullmatch(r"[A-Za-z0-9*_.-]+", line) for line in rules[:1000]
+        )
+    if not rules or not valid_rule:
         raise ValueError("response does not look like an Adblock/domain list")
     return data if data.endswith(b"\n") else data + b"\n"
 
 
-def convert_hosts_to_adblock(data: bytes, source: dict) -> bytes:
-    domains = []
+def convert_to_adblock(data: bytes, source: dict, input_format: str) -> bytes:
+    rules = []
     for line in data.decode("utf-8-sig").splitlines():
         stripped = line.strip()
-        if not stripped or stripped.startswith(("#", "!")):
+        if not stripped:
+            rules.append("")
             continue
-        match = HOSTS_LINE.fullmatch(stripped)
-        if not match:
-            raise ValueError(f"unexpected hosts-format line: {stripped[:100]}")
-        for domain in match.group(1).split():
+        if stripped.startswith(("#", "!")):
+            rules.append("! " + stripped.lstrip("#! "))
+            continue
+        if input_format == "hosts":
+            match = HOSTS_LINE.fullmatch(stripped)
+            if not match:
+                raise ValueError(f"unexpected hosts-format line: {stripped[:100]}")
+            domains = match.group(1).split()
+        elif input_format == "domain-list":
+            domains = [stripped]
+        else:
+            raise ValueError(f"unsupported input format: {input_format}")
+        for domain in domains:
             if not re.fullmatch(r"[A-Za-z0-9*_.-]+", domain):
-                raise ValueError(f"invalid domain in hosts feed: {domain!r}")
-            domains.append(f"||{domain}^")
-    if not domains:
+                raise ValueError(f"invalid domain in source feed: {domain!r}")
+            rules.append(f"||{domain}^")
+    if not any(rule.startswith("||") for rule in rules):
         raise ValueError("hosts feed contains no valid domains")
     header = [
         f"! Title: {source['name']}",
         f"! Original maintainer: {source.get('maintainer', 'upstream contributor')}",
         f"! Source: {source['url']}",
-        "! Source format: hosts; converted to Adblock format for this repository.",
+        f"! Source format: {input_format}; converted to Adblock format for this repository.",
         "",
     ]
-    return ("\n".join(header + domains) + "\n").encode("utf-8")
+    return ("\n".join(header + rules) + "\n").encode("utf-8")
 
 
 def main() -> int:
@@ -106,9 +121,10 @@ def main() -> int:
         seen.add(filename)
         destination = ROOT / "lists" / relative
         try:
-            data = fetch(url)
-            if source.get("input_format") == "hosts":
-                data = convert_hosts_to_adblock(data, source)
+            input_format = source.get("input_format", "adblock")
+            data = fetch(url, input_format)
+            if input_format in ("hosts", "domain-list"):
+                data = convert_to_adblock(data, source, input_format)
             if destination.exists() and destination.read_bytes() == data:
                 print(f"unchanged {filename} ({len(data)} bytes)")
                 continue

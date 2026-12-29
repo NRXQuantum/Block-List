@@ -39,7 +39,7 @@ Two opt-in folders are ready for app-specific feeds:
 - [`lists/apps/`](lists/apps/README.md) for domains needed by an app or service. DNS blocking can disrupt an app's network features, but it does not uninstall or disable the app on a device.
 - [`lists/app-trackers/`](lists/app-trackers/README.md) for an app's known advertising, analytics, and tracking domains. Some app features may still be affected.
 
-The first full-service feed is [`lists/apps/youtube.txt`](lists/apps/youtube.txt). It is designed to block YouTube access, including its video/CDN domains. Each app has its own feed in the applicable folder; tracker-only feeds remain unpopulated until selected.
+The full-service feeds currently available are [`youtube.txt`](lists/apps/youtube.txt), [`tiktok.txt`](lists/apps/tiktok.txt), [`instagram.txt`](lists/apps/instagram.txt), and [`facebook.txt`](lists/apps/facebook.txt). They are designed to block each service, including app functionality, rather than only trackers. The Instagram feed also contains shared Meta/Facebook domains and may affect Facebook. Tracker-only feeds remain unpopulated until selected.
 
 ## Automatic updates
 
